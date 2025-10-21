@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ✅ Premium Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+/* ✅ Global Theme - Black & Gold */
+@layer base {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+    --primary: #ffd700; /* Gold */
+    --secondary: #f5c518;
+    --accent: #d4af37;
+    --muted: #2b2b2b;
+    --border: #333;
+    --radius: 0.75rem;
+  }
+
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+/* ✅ Glass Morphism Navbar */
+.navbar-glass {
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ✅ Hero Overlay */
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+/* ✅ Golden Gradient Text */
+.gold-text {
+  background: linear-gradient(90deg, #ffd700, #ffbf00, #ffdf00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ✅ Glow Button */
+.btn-glow {
+  background: linear-gradient(135deg, #ffdd57, #f7b733);
+  color: black;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
+  transform: translateY(-3px);
+}
+
+/* ✅ Category Cards */
+.category-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.category-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+}
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+
+/* ✅ Download Section */
+.download-box {
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+  padding: 40px;
+}
+
+/* ✅ Footer */
+.footer-bg {
+  background: #000000;
+  border-top: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+/* ✅ Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade {
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-bounce-slow {
+  animation: bounceSlow 2.5s infinite;
+}
+
+@keyframes slideLoop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-slider {
+  animation: slideLoop 25s linear infinite;
+}
+
+/* ✅ App Store Buttons */
+.store-btn img {
+  height: 55px;
+  transition: 0.25s;
+}
+.store-btn img:hover {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+
+/* ✅ Scrollbar (same as App.css) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffd700, #ff9a00);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffcc00, #ff8800);
+}
